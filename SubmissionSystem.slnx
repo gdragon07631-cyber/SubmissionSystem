@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SubmissionSystem.Notification/SubmissionSystem.Notification.csproj" />
+  <Project Path="SubmissionSystem.Shared/SubmissionSystem.Shared.csproj" />
+  <Project Path="SubmissionSystem.Web/SubmissionSystem.Web.csproj" />
+  <Project Path="SubmissionSystem.Worker/SubmissionSystem.Worker.csproj" />
+</Solution>
