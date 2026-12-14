@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SubmissionSystem.Notification")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+968bba3b0450bf8800ae420ef95f35b1cedf0160")]
 [assembly: System.Reflection.AssemblyProductAttribute("SubmissionSystem.Notification")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SubmissionSystem.Notification")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
