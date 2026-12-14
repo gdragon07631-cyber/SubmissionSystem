@@ -4,13 +4,17 @@ using SubmissionSystem.Shared.Data;
 using SubmissionSystem.Shared.DTOs;
 using SubmissionSystem.Shared.Entities;
 using SubmissionSystem.Shared.Enums;
+using SubmissionSystem.Shared.Events;
 using SubmissionSystem.Web.Mappings;
+using SubmissionSystem.Web.Services;
 
 namespace SubmissionSystem.Web.Controllers;
 
 [ApiController]
 [Route("assignments")]
-public class AssignmentsController(AppDbContext db) : ControllerBase
+public class AssignmentsController(
+    AppDbContext db,
+    ISubmissionQueuePublisher publisher) : ControllerBase
 {
     /// <summary>
     /// Tra cứu danh sách bài tập.
@@ -72,6 +76,17 @@ public class AssignmentsController(AppDbContext db) : ControllerBase
 
         db.Submissions.Add(submission);
         await db.SaveChangesAsync(cancellationToken);
+
+        var published = await publisher.PublishGradingRequestAsync(
+            new SubmissionCreatedEvent(
+                submission.Id,
+                submission.AssignmentId,
+                submission.StudentId,
+                submission.Content,
+                submission.SubmittedAt),
+            cancellationToken);
+
+        Response.Headers["X-Queue-Status"] = published ? "Published" : "Unavailable";
 
         var response = await db.Submissions
             .AsNoTracking()

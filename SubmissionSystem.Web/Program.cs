@@ -1,6 +1,8 @@
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using SubmissionSystem.Shared.Data;
+using SubmissionSystem.Shared.Messaging;
+using SubmissionSystem.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +11,10 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+builder.Services.Configure<RabbitMqOptions>(
+    builder.Configuration.GetSection(RabbitMqOptions.SectionName));
+builder.Services.AddSingleton<ISubmissionQueuePublisher, RabbitMqSubmissionPublisher>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews()
